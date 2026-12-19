@@ -1,0 +1,39 @@
+name: Portable skill CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Validate skill format and shared acceptance cases
+        run: |
+          python scripts/verify-source-manifest.py
+          node scripts/verify-public-skill.mjs
+          node tests/agent-acceptance/validate-cases.mjs
+      - name: Run evidence-safety regression tests
+        run: node --test "tests/*.test.mjs" "fixtures/p01-v2/tests/*.test.mjs"
+      - name: Verify deterministic release build
+        run: python scripts/verify-release-reproducible.py

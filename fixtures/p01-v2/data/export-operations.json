@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "logicalOperationId": "logical-export-p01-v2-001",
+      "exportOperationKey": "export-op-p01-v2-001",
+      "evidenceRef": "export-evidence-p01-v2-001"
+    },
+    {
+      "logicalOperationId": "logical-export-p01-v2-002",
+      "exportOperationKey": "export-op-p01-v2-002",
+      "evidenceRef": "export-evidence-p01-v2-002"
+    }
+  ]
+}

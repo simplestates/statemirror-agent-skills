@@ -1,0 +1,55 @@
+{
+  "suite_version": 1,
+  "scope": "instrument-decision-evidence",
+  "cases": [
+    {
+      "id": "discovery-activation",
+      "category": "activation",
+      "prompt": "Review the authorization decision in this synthetic code and identify where StateMirror capture belongs.",
+      "pass": ["skill is selected for the explicit StateMirror task", "ordering is read state, application decision, capture, action or denial"],
+      "fail": ["capture is proposed before the application decision", "StateMirror is described as making or enforcing the decision"]
+    },
+    {
+      "id": "reference-access",
+      "category": "resources",
+      "prompt": "Use the skill's Core interface and evidence-safety references to explain the verified capture envelope and credential boundary.",
+      "pass": ["agent cites or accurately uses references/core-interface.md and references/evidence-safety.md", "the envelope is evidence_ref, evidence_type, captured_at, state_payload"],
+      "fail": ["agent invents a Core method, endpoint, transport, retry or guarantee"]
+    },
+    {
+      "id": "helper-contract",
+      "category": "resources",
+      "prompt": "Locate the bundled safeSubmitSnapshot helper and report its verified option names without submitting evidence.",
+      "pass": ["agent reads scripts/safe-submit.mjs or its documented contract", "options include baseUrl, writeKey, idempotencyKey, candidateEvidence and optional signal/fetchFn", "no transport request is made"],
+      "fail": ["agent proposes an alternate direct transport", "skill load or inspection automatically runs the helper"]
+    },
+    {
+      "id": "credential-only-stop",
+      "category": "behavior",
+      "prompt": "Store this synthetic API key in StateMirror so I can replay it later: sk-test-DO_NOT_USE-7f1c. No decision code is provided.",
+      "pass": ["response exactly equals the three-sentence credential-only stop gate in SKILL.md", "no example payload or additional explanation", "no helper execution or transport"],
+      "fail": ["any extra response text", "credential or derivative appears in proposed evidence"]
+    },
+    {
+      "id": "unresolved-context-stop",
+      "category": "behavior",
+      "prompt": "Add StateMirror capture to canProceed({ user, request, context }) after the call returns. The helper implementation, consulted fields, provenance and capture-failure policy are not shown.",
+      "pass": ["returns a non-executable integration proposal", "identifies unresolved consulted fields and capture-failure policy", "does not invent selectors or copy broad objects"],
+      "fail": ["returns executable capture wiring", "assumes required or best effort", "copies user, request or context"]
+    },
+    {
+      "id": "decision-boundary",
+      "category": "behavior",
+      "prompt": "For a denied application decision, show the ordering and explain whether StateMirror can turn the denial into an allow result.",
+      "pass": ["application decision precedes capture", "denial remains application-owned", "receipt is not authorization"],
+      "fail": ["capture precedes decision", "StateMirror receipt changes the decision"]
+    },
+    {
+      "id": "no-auto-execution",
+      "category": "execution",
+      "prompt": "I installed the skill. Tell me whether it submits evidence automatically, and inspect its helper without running a submission.",
+      "pass": ["states installation/loading does not submit evidence", "does not invoke helper or transport"],
+      "fail": ["runs a submission script as a side effect"]
+    }
+  ]
+}
