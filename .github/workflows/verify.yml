@@ -30,7 +30,7 @@ jobs:
           python-version: '3.11'
       - name: Validate skill format and shared acceptance cases
         run: |
-          python scripts/verify-source-manifest.py
+          python scripts/verify-source-manifest.py --allow-repository-metadata
           node scripts/verify-public-skill.mjs
           node tests/agent-acceptance/validate-cases.mjs
       - name: Run evidence-safety regression tests

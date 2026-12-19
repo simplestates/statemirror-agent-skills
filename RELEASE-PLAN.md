@@ -2,7 +2,7 @@
 
 ## Candidate status
 
-`0.2.0-rc.2` is a controlled public prerelease candidate. The public repository was created from a clean initial export. Its first cross-platform CI run found a Windows-versus-POSIX line-ending mismatch in the source checksum verification. The export now normalizes text to LF and tracks `.gitattributes`; a corrected revision must pass the full Windows, Linux and macOS matrix before the prerelease is published. The canonical skill instructions, references, helper scripts and StateMirror Core contract remain unchanged from rc.1. Stable `0.2.0` and website deployment remain unpublished.
+`0.2.0-rc.2` is a controlled public prerelease candidate. The public repository was created from a clean initial export. Its first CI run found a Windows-versus-POSIX line-ending mismatch in source checksum verification. After LF normalization and `.gitattributes` were added, Linux and macOS exposed a verifier assumption that Git metadata cannot be present at the source root. The verifier now has an explicit option that accepts metadata only when it resolves to the checked-out repository root. Its default still rejects Git history in a clean export. The updated revision must pass the full Windows, Linux and macOS matrix before the prerelease is published. Canonical skill instructions, references, helper scripts and the StateMirror Core contract remain unchanged from rc.1. Stable `0.2.0` and website deployment remain unpublished.
 
 ## RC2 review and release gates
 
