@@ -4,7 +4,7 @@ The canonical source repository is [`simplestates/statemirror-agent-skills`](htt
 
 ## Manual installation
 
-Download the release archive from GitHub Releases when available, verify its SHA-256 against `SHA256SUMS`, extract it, and copy the complete `instrument-decision-evidence` folder into a host-supported location. Preserve `references/` and `scripts/`. Reload the host or open a fresh session. Manual copy requires no Node.js.
+Download `statemirror-skill-0.2.0-rc.2.zip` from [GitHub Releases](https://github.com/simplestates/statemirror-agent-skills/releases), verify its SHA-256 against the accompanying `SHA256SUMS`, extract it, and copy the complete `instrument-decision-evidence` folder into a host-supported location. Preserve `references/` and `scripts/`. Reload the host or open a fresh session. Manual copy requires no Node.js.
 
 | Agent | Project path | Personal path | Runtime state |
 | --- | --- | --- | --- |
@@ -19,19 +19,19 @@ Verify exact paths with the current host documentation and matrix before install
 
 ## Established installers
 
-GitHub CLI `gh skill` is a preview installer. The pinned command below targets the public RC2 tag. Its installation status is recorded only after an anonymous installation test succeeds.
+GitHub CLI `gh skill` is a preview installer. An anonymous project install, listing, preview, forced refresh and manual removal were tested from the public `main` branch. After the prerelease tag is created, use this pinned command and consult the compatibility report for tag-install results.
 
 ```sh
 gh skill install simplestates/statemirror-agent-skills instrument-decision-evidence --agent codex --scope project --pin v0.2.0-rc.2
 ```
 
-The Vercel Skills CLI supports GitHub-source installation. The command below targets the canonical skill. Its installation status is recorded only after an anonymous installation test succeeds.
+The Vercel Skills CLI supports GitHub-source installation. Public-source copy installation, listing, an up-to-date check and removal were tested with the cached `skills@1.9.0` binary. The npm-registry `npx` bootstrap could not be tested in this environment, so confirm the current CLI version and registry access when using the command below.
 
 ```sh
 npx skills add simplestates/statemirror-agent-skills --skill instrument-decision-evidence --agent codex --copy --yes
 ```
 
-Neither command has been verified against this repository. Vercel CLI 1.9.0 local copy and removal passed. GitHub CLI 2.102.0 local install/list/resource access and manual removal passed. Both local-source update tests failed to refresh a modified skill. GitHub CLI supports update but has no uninstall subcommand, so remove a project installation by deleting only that skill's directory. Public-source lifecycle tests are release gates. Use commands and agent mappings confirmed by the current [GitHub CLI skill manual](https://cli.github.com/manual/gh_skill_install) and [Vercel Skills CLI documentation](https://github.com/vercel-labs/skills).
+Public-source installation and removal are verified. GitHub CLI forced refresh restored a synthetic local edit from the public source. Vercel Skills CLI found no upstream changes during its update check, so an update between different public revisions remains unverified. The Vercel CLI also did not refresh a modified local-source copy in earlier testing. GitHub CLI has no uninstall subcommand, so remove a project installation by deleting only that skill's directory. Use commands and agent mappings confirmed by the current [GitHub CLI skill manual](https://cli.github.com/manual/gh_skill_install) and [Vercel Skills CLI documentation](https://github.com/vercel-labs/skills).
 
 ## Runtime and removal
 
